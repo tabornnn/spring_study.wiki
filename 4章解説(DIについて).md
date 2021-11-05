@@ -1,7 +1,7 @@
 ## 依存性と注入について
-![DI](https://user-images.githubusercontent.com/83579449/140460204-c61fde3c-2e76-4436-92b5-e6692c6619b3.png)
 保守性を高めるためには、クラス同士の依存性を下げた方が良い。
 依存性を下げるには、Interfaceを使うと有効。
-
 インターフェース型の変数にインスタンスを入れることを注入という。
 注入時のインスタンスの保守性を高めるために、Factoryクラスを用意してあげる。
+![DI](https://user-images.githubusercontent.com/83579449/140460204-c61fde3c-2e76-4436-92b5-e6692c6619b3.png)
+
