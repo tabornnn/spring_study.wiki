@@ -8,7 +8,7 @@
 * 可読性向上
 
 ### 用語
-* Adivice(共通処理)
+* Advice(共通処理)
 * Pointcut(Adiviceを実行する場所)
   * execution(正規表現でクラスやメソッドを指定)
   * bean(DIコンテナのbean名で指定)
@@ -18,9 +18,9 @@
   * Before
     * メソッドが実行される前にAOPの処理(Advice)を実行
   * After
-    * メソッドが実行された後にAdiviceを実行
+    * メソッドが実行された後にAdviceを実行
   * AfterReturning
-    * メソッドが正常終了した時だけAdiviceを実行
+    * メソッドが正常終了した時だけAdviceを実行
   * Around
     * メソッドの実行前後にAdviceを実行
   * AfterThrowing
