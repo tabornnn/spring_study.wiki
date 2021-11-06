@@ -27,4 +27,5 @@
     * メソッドが異常終了した時にAdviceを実行
 * 仕組み
   * DIからBeanを呼び出すときにProxyが自動生成される。ProxyがAOPを実行。
+
 ![AOP](https://user-images.githubusercontent.com/83579449/140604601-e0a29493-3c26-4ec2-af5e-13cd32e6bb06.png)
