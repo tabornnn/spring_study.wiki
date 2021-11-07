@@ -2,7 +2,7 @@
 * Spring JDBCはJDBCをもっと上手く使えるようにラッピングしたもの
 * Spring JDBCがDBの製品ごとの違いを吸収してくれる。
 
-## insertについて
+## insert処理
 ### Daoクラス(UserDaoJdbcImpl.java)
 * insertにはupdateメソッドを利用する(updateは更新削除にも使う)
 * update(SQL , PreparedStatement)
@@ -83,4 +83,20 @@
 
         // login.htmlにリダイレクト
         return "redirect:/login";
+```
+
+## count処理
+Daoクラス(UserDaoJdbcImpl.java)
+* カウントの結果やカラムを1つだけ取得するような場合は、queryForObjectメソッドを使用する
+* 第一引数にSQL,第二引数に戻り値のオブジェクトのclass
+```
+    // Userテーブルの件数を取得.
+    @Override
+    public int count() throws DataAccessException {
+
+        // 全件取得してカウント
+        int count = jdbc.queryForObject("SELECT COUNT(*) FROM m_user", Integer.class);
+
+        return count;
+    }
 ```
