@@ -3,6 +3,7 @@
 * Spring JDBCがDBの製品ごとの違いを吸収してくれる。
 
 ## insert処理
+![jdbc](https://user-images.githubusercontent.com/83579449/140642129-e62257c5-975b-43f1-b61c-24d5d465549f.png)
 ### Daoクラス(UserDaoJdbcImpl.java)
 * insertにはupdateメソッドを利用する(updateは更新削除にも使う)
 * update(SQL , PreparedStatement)
