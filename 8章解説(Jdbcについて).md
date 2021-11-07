@@ -33,3 +33,54 @@
         return rowNumber;
     }
 ```
+
+### サービスクラス(UserService.java)
+１件も更新できなかったら失敗という判定にした。
+```
+    /**
+     * insert用メソッド.
+     */
+    public boolean insert(User user) {
+
+        // insert実行
+        int rowNumber = dao.insertOne(user);
+
+        // 判定用変数
+        boolean result = false;
+
+        if (rowNumber > 0) {
+            // insert成功
+            result = true;
+        }
+
+        return result;
+    }
+```
+
+### コントローラークラス(SignupController.java)
+* formから受け取ったデータをdomainクラスにsetする。
+```
+        // insert用変数
+        User user = new User();
+
+        user.setUserId(form.getUserId()); //ユーザーID
+        user.setPassword(form.getPassword()); //パスワード
+        user.setUserName(form.getUserName()); //ユーザー名
+        user.setBirthday(form.getBirthday()); //誕生日
+        user.setAge(form.getAge()); //年齢
+        user.setMarriage(form.isMarriage()); //結婚ステータス
+        user.setRole("ROLE_GENERAL"); //ロール（一般）
+
+        // ユーザー登録処理
+        boolean result = userService.insert(user);
+
+        // ユーザー登録結果の判定
+        if (result == true) {
+            System.out.println("insert成功");
+        } else {
+            System.out.println("insert失敗");
+        }
+
+        // login.htmlにリダイレクト
+        return "redirect:/login";
+```
