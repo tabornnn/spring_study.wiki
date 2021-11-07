@@ -38,6 +38,32 @@
 * スコープの注意点
     * スコープが異なるBeanをフィールドとして持つ場合はどちらが反映されるか注意が必要。
 
+## @Autowiredを付与できる場所について
+@Autowiredを付与できる場所
+* フィールド変数
+* コンストラクタの引数
+* setterの引数
+
+
+### コンストラクタの引数に@Autowiredを付ける場合
+コンストラクタの前に@Autowiredを付けることで、引数にインスタンスが渡されます。
+```
+@Autowired
+public class SampleClass(SampleComponentcomponent){
+   super();
+   this.component=component;
+}
+```
+
+### setterの引数に@Autowiredを付ける場合
+setterの前に@Autowiredを付けることで、引数にインスタンスが渡されます。
+```
+@Autowired
+public class void setSampleComponent(SampleComponentcomponent){
+   this.component=component;
+}
+```
+
 
 ## 追記(Interfaceをimplementsするクラスが複数存在する場合)
 ## 前提
