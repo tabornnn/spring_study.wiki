@@ -40,7 +40,57 @@
 
 
 ## 追記(Interfaceをimplementsするクラスが複数存在する場合)
+## 前提
 * Car.java(Interface)
 * HondaCar.java(Car.javaをimplementsするクラス)
 * NissanCar.java(Car.javaをimplementsするクラス)
+
+## エラー発生
+この場合、main等でインスタンスを以下のように生成すると、エラーが発生する。
+```
+Consider marking one of the beans as @Primary, updating the consumer to accept multiple beans, or using @Qualifier to identify the bean that should be consumed
+```
+Carを実装しているクラスが2つあるからどちらかわからないとのこと。
+
+## 対応策
+DIに登録する際のアノテーションに引数を設定する.
+例：@Component("NissanCar")
+
+利用するときは、@Qualifier("HondaCar")としてあげる。
+```
+@Component("NissanCar")
+public class NissanCar implements Car{
+	@Override
+	public void speed() {
+		System.out.println("NissanCarは結構早い");
+	}
+
+}
+
+```
+```
+@Component("HondaCar")
+public class HondaCar implements Car{
+	@Override
+	public void speed() {
+		System.out.println("HondaCarは結構早い");
+	}
+}
+```
+
+```
+@Controller
+public class HelloController {
+
+    ~~~省略~~~  
+    @Qualifier("HondaCar")
+    @Autowired
+    private Car hondaCarDi;
+
+    ~~~省略~~~
+}
+```
+ただ、この方法を利用すると、@Qualifierの中にインスタンス化するクラス名を記載するから、結局保守性が下がる。
+
+@primaryを利用することで、この問題が解消されそうな気がする。 それはまた今度。
 
