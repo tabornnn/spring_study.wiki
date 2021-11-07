@@ -139,3 +139,86 @@ Daoクラス(UserDaoJdbcImpl.java)
     }
 
 ```
+
+## 1件のselect
+### Daoクラス
+* queryForMapクラスを利用する。
+* 返り値はMap<String , Object>  (カラム名,select結果のObject)
+```
+
+  @Override
+    public User selectOne(String userId) throws DataAccessException {
+
+        // １件取得
+        Map<String, Object> map = jdbc.queryForMap("SELECT * FROM m_user"
+                + " WHERE user_id = ?", userId);
+
+        // 結果返却用の変数
+        User user = new User();
+
+        // 取得したデータを結果返却用の変数にセットしていく
+        user.setUserId((String) map.get("user_id")); //ユーザーID
+        user.setPassword((String) map.get("password")); //パスワード
+        user.setUserName((String) map.get("user_name")); //ユーザー名
+        user.setBirthday((Date) map.get("birthday")); //誕生日
+        user.setAge((Integer) map.get("age")); //年齢
+        user.setMarriage((Boolean) map.get("marriage")); //結婚ステータス
+        user.setRole((String) map.get("role")); //ロール
+
+        return user;
+    }
+```
+
+### コントローラクラス
+ここではユーザーIDに応じてURLが変化する場合を考える。
+* 動的URL：@GetMapping(/{変数名})
+  * @GetMapping("/userDetail/{id}")にするとメールアドレスの「~~.co.jp」の「~~.co」までしか取得できないらしい
+  * そのため、@GetMapping("/userDetail/{id:.+}")というように正規表現を利用することで全文字を取得できるみたい。
+* 
+```
+   /**
+     * ユーザー詳細画面のGETメソッド用処理.
+     */
+    // 動的URL
+    // @GetMapping(/{変数名})
+    // 正規表現を利用
+    
+    @GetMapping("/userDetail/{id:.+}")
+    public String getUserDetail(@ModelAttribute SignupForm form,
+            Model model,
+            @PathVariable("id") String userId) {
+
+        // ユーザーID確認（デバッグ）
+        System.out.println("userId = " + userId);
+
+        // コンテンツ部分にユーザー詳細を表示するための文字列を登録
+        model.addAttribute("contents", "login/userDetail :: userDetail_contents");
+
+        // 結婚ステータス用ラジオボタンの初期化
+        radioMarriage = initRadioMarrige();
+
+        // ラジオボタン用のMapをModelに登録
+        model.addAttribute("radioMarriage", radioMarriage);
+
+        // ユーザーIDのチェック
+        if (userId != null && userId.length() > 0) {
+
+            // ユーザー情報を取得
+            User user = userService.selectOne(userId);
+
+            // Userクラスをフォームクラスに変換
+            form.setUserId(user.getUserId()); //ユーザーID
+            form.setUserName(user.getUserName()); //ユーザー名
+            form.setBirthday(user.getBirthday()); //誕生日
+            form.setAge(user.getAge()); //年齢
+            form.setMarriage(user.isMarriage()); //結婚ステータス
+
+            // Modelに登録
+            model.addAttribute("signupForm", form);
+        }
+
+        return "login/homeLayout";
+    }
+
+```
+
