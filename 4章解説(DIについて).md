@@ -37,3 +37,10 @@
     * サーブレットのコンテキスト単位でインスタンスが生成される
 * スコープの注意点
     * スコープが異なるBeanをフィールドとして持つ場合はどちらが反映されるか注意が必要。
+
+
+## 追記(Interfaceをimplementsするクラスが複数存在する場合)
+* Car.java(Interface)
+* HondaCar.java(Car.javaをimplementsするクラス)
+* NissanCar.java(Car.javaをimplementsするクラス)
+
