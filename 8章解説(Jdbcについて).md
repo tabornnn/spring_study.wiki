@@ -174,7 +174,7 @@ Daoクラス(UserDaoJdbcImpl.java)
 * 動的URL：@GetMapping(/{変数名})
   * @GetMapping("/userDetail/{id}")にするとメールアドレスの「~~.co.jp」の「~~.co」までしか取得できないらしい
   * そのため、@GetMapping("/userDetail/{id:.+}")というように正規表現を利用することで全文字を取得できるみたい。
-* 
+* @PathVariableを利用すると渡されてきたパスの値を引数として受け取れるらしい。
 ```
    /**
      * ユーザー詳細画面のGETメソッド用処理.
