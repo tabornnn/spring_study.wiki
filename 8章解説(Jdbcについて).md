@@ -411,6 +411,12 @@ Daoクラス(UserDaoJdbcImpl4.java)
 * コールバックとは、時間のかかるような処理を依頼して、その処理が終わるまで、他のことができます。そして、処理が終わったら結果を受け取るという動作のことです。
 
 ### コールバック関数の作成
+やりたいこと
+* ブラウザからUserテーブルの全情報をcsv形式でダウンロードする。
+* コールバックだけでなく、ファイルダウンロードの手法も理解できるかなり勉強になる動き。
+![コールバック](https://user-images.githubusercontent.com/83579449/140745255-03f855f5-76b2-4252-83da-fa1ad2f4c43c.png)
+
+
 ResultSetを順次ファイルに書き出す。
 ```
 public class UserRowCallbackHandler implements RowCallbackHandler {
