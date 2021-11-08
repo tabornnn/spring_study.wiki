@@ -405,3 +405,68 @@ Daoクラス(UserDaoJdbcImpl4.java)
         return jdbc.query(sql, extractor);
     }
 ```
+
+## コールバック
+* 通常、メソッドを呼出したりすると、その処理が完了するまで待って、その処理結果を受け取ります。
+* コールバックとは、時間のかかるような処理を依頼して、その処理が終わるまで、他のことができます。そして、処理が終わったら結果を受け取るという動作のことです。
+
+### コールバック関数の作成
+ResultSetを順次ファイルに書き出す。
+```
+public class UserRowCallbackHandler implements RowCallbackHandler {
+
+    @Override
+    public void processRow(ResultSet rs) throws SQLException {
+
+        try {
+
+            //ファイル書き込みの準備
+            File file = new File("sample.csv");
+            FileWriter fw = new FileWriter(file.getAbsoluteFile());
+            BufferedWriter bw = new BufferedWriter(fw);
+
+            //取得件数分loop
+            do {
+
+                //ResultSetから値を取得してStringにセット
+                String str = rs.getString("user_id") + ","
+                        + rs.getString("password") + ","
+                        + rs.getString("user_name") + ","
+                        + rs.getDate("birthday") + ","
+                        + rs.getInt("age") + ","
+                        + rs.getBoolean("marriage") + ","
+                        + rs.getString("role");
+
+                //ファイルに書き込み＆改行
+                bw.write(str);
+                bw.newLine();
+
+            } while(rs.next());
+
+            //強制的に書き込み＆ファイルクローズ
+            bw.flush();
+            bw.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    }
+}
+```
+Daoクラス
+```
+   //SQL取得結果をサーバーにCSVで保存する
+    @Override
+    public void userCsvOut() throws DataAccessException {
+
+        // M_USERテーブルのデータを全件取得するSQL
+        String sql = "SELECT * FROM m_user";
+
+        // ResultSetExtractorの生成
+        UserRowCallbackHandler handler = new UserRowCallbackHandler();
+
+        //SQL実行＆CSV出力
+        jdbc.query(sql, handler);
+    }
+```
