@@ -223,3 +223,40 @@ Daoクラス(UserDaoJdbcImpl.java)
 
 ```
 
+## RowMapper
+### RowMapperとは
+* select結果を自動でインスタンスにsetしてくれる機能。
+* ↑のようにselectするたびにUserクラスにselect結果をsetしていると、コード量が増えてきた時に、可読性が落ちることを防ぐメリットがある。
+
+### 実装
+* RowMapperクラス(UserRowMapper.java)
+* RowMapperを使用するには、RowMapper<?>インターフェースを継承（implements）する
+* ？の部分には、マッピングに使うJavaオブジェクトのクラスを指定する
+* RowMapperを継承して、mapRowメソッドをOverrideする。
+* 引数のResultSetにはSelect結果が入っている。
+* そのため、ResultSetの値をUserクラスにセットします。
+* 最後にUserクラスのインスタンスをreturnすれば、RowMapperが完成する。
+* このように、RowMapperではSelect結果とUserクラスを、あらかじめマッピングしておくことができる。
+```
+public class UserRowMapper implements RowMapper<User> {
+
+    @Override
+    public User mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+        //戻り値用のUserインスタンスを生成
+        User user = new User();
+        
+        //ResultSetの取得結果をUserインスタンスにセット
+        user.setUserId(rs.getString("user_id"));
+        user.setPassword(rs.getString("password"));
+        user.setUserName(rs.getString("user_name"));
+        user.setBirthday(rs.getDate("birthday"));
+        user.setAge(rs.getInt("age"));
+        user.setMarriage(rs.getBoolean("marriage"));
+        user.setRole(rs.getString("role"));
+
+        return user;
+    }
+}
+
+```
