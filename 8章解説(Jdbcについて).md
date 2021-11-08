@@ -350,7 +350,7 @@ Daoクラス(UserDaoJdbcImpl3.java)
 * 複数件取得するパターンのselect文のMappingができる。
 * やってることはRowMapperとほぼ同じ
 ### 実装方法
-**ResultSetExtractorクラス**
+ResultSetExtractorクラス
 ```
 
 public class UserResultSetExtractor implements ResultSetExtractor<List<User>> {
