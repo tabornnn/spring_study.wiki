@@ -229,7 +229,7 @@ Daoクラス(UserDaoJdbcImpl.java)
 * ↑のようにselectするたびにUserクラスにselect結果をsetしていると、コード量が増えてきた時に、可読性が落ちることを防ぐメリットがある。
 
 ### 実装
-* RowMapperクラス(UserRowMapper.java)
+**RowMapperクラス(UserRowMapper.java)**
 * RowMapperを使用するには、RowMapper<?>インターフェースを継承（implements）する
 * ？の部分には、マッピングに使うJavaオブジェクトのクラスを指定する
 * RowMapperを継承して、mapRowメソッドをOverrideする。
@@ -258,5 +258,89 @@ public class UserRowMapper implements RowMapper<User> {
         return user;
     }
 }
+```
 
+**Daoクラス**
+sql実行時にrowmapperを渡してあげることで、返り値の型がrowmapperで定義した型になる。
+```
+@Repository("UserDaoJdbcImpl2")
+public class UserDaoJdbcImpl2 extends UserDaoJdbcImpl {
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    //ユーザー１件取得
+    @Override
+    public User selectOne(String userId) {
+
+        //１件取得用SQL
+        String sql = "SELECT * FROM m_user WHERE user_id = ?";
+
+        //RowMapperの生成
+        UserRowMapper rowMapper = new UserRowMapper();
+
+        //SQL実行
+        return jdbc.queryForObject(sql, rowMapper, userId);
+    }
+
+    //ユーザー全件取得
+    @Override
+    public List<User> selectMany() {
+
+        //M_USERテーブルのデータを全件取得するSQL
+        String sql = "SELECT * FROM m_user";
+
+        //RowMapperの生成
+        RowMapper<User> rowMapper = new UserRowMapper();
+
+        //SQL実行
+        return jdbc.query(sql, rowMapper);
+    }
+}
+```
+
+## BeanPropertyRowMapper
+### BeanPropertyRowMapperとは
+データベースから取得してきたカラム名と同一のフィールド名がクラスにあれば、自動でマッピングをしてくれます。
+
+つまり、RowMapperのようにどのカラムとどのフィールドを一致させるか、いちいち用意する必要がありません。
+
+### 自動マッピングをするためのルール
+自動でマッピングするためには、以下のようなカラム名とフィールド名にする必要がある
+* カラム名は単語をアンダースコアで区切る（スネークケース）
+  * 例：user_id
+* フィールド名は２つ目の単語から大文字にする（キャメルケース）
+  * 例：StringuserId;
+もしも、カラム名がアンダースコアで区切られていなければ、AS句を使用して別名でもマッピングが可能です。
+
+### 実装
+Daoクラス(UserDaoJdbcImpl3.java)
+```
+  //ユーザー１件取得
+    @Override
+    public User selectOne(String userId) {
+
+        //１件取得用SQL
+        String sql = "SELECT * FROM m_user WHERE user_id = ?";
+
+        //RowMapperの生成
+        RowMapper<User> rowMapper = new BeanPropertyRowMapper<User>(User.class);
+
+        //SQL実行
+        return jdbc.queryForObject(sql, rowMapper, userId);
+    }
+
+    //ユーザー全件取得
+    @Override
+    public List<User> selectMany() {
+
+        //M_USERテーブルのデータを全件取得するSQL
+        String sql = "SELECT * FROM m_user";
+
+        //RowMapperの生成
+        RowMapper<User> rowMapper = new BeanPropertyRowMapper<User>(User.class);
+
+        //SQL実行
+        return jdbc.query(sql, rowMapper);
+    }
 ```
