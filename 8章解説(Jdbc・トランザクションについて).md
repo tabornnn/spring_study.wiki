@@ -1,3 +1,31 @@
+## 修正ファイル
+```
+inouenoborunoMacBook-puro:SpringStudy tabornn$ git diff --name-status 7_aop 8_jdbc
+A       sample.csv
+A       src/main/java/com/example/demo/login/controller/HomeController.java
+M       src/main/java/com/example/demo/login/controller/LoginController.java
+M       src/main/java/com/example/demo/login/controller/SignupController.java
+A       src/main/java/com/example/demo/login/domain/model/User.java
+A       src/main/java/com/example/demo/login/domain/repository/UserDao.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserDaoJdbcImpl.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserDaoJdbcImpl2.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserDaoJdbcImpl3.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserDaoJdbcImpl4.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserDaoNamedJdbcImpl.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserResultSetExtractor.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserRowCallbackHandler.java
+A       src/main/java/com/example/demo/login/domain/repository/jdbc/UserRowMapper.java
+A       src/main/java/com/example/demo/login/domain/service/UserService.java
+A       src/main/java/com/example/demo/login/domain/service/UserService.java.bak
+M       src/main/resources/data.sql
+M       src/main/resources/schema.sql
+A       src/main/resources/static/css/home.css
+A       src/main/resources/templates/login/home.html
+A       src/main/resources/templates/login/homeLayout.html
+A       src/main/resources/templates/login/userDetail.html
+A       src/main/resources/templates/login/userList.html
+```
+
 ## Spring JDBCとは
 * Spring JDBCはJDBCをもっと上手く使えるようにラッピングしたもの
 * Spring JDBCがDBの製品ごとの違いを吸収してくれる。
